@@ -25,6 +25,8 @@ def check(text):
         raise ValueError("entry must be 1-140 characters, got %d" % n)
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     text.encode("utf-8")  # raises on non-UTF-8-encodable input
     return text
 
